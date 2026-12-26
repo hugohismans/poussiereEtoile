@@ -19,7 +19,7 @@ vec4 finir(vec3 c){ c = 1.-exp(-c); c += (h3(vec3(gl_FragCoord.xy, 1.))-.5)/255.
 `;
 
 export const ETOILE = `${COMMUN}
-uniform vec2 uC; uniform float uR, uLum, uTurb, uCoupe, uForce, uFusion, uGraine;
+uniform vec2 uC; uniform float uR, uLum, uTurb, uCoupe, uForce, uFusion, uGraine, uContr;
 uniform vec3 uCol; uniform float uCouches[7]; uniform vec3 uTeintes[7];
 void main(){
   vec2 p = pos()-uC; float r = length(p)/uR;
@@ -37,9 +37,9 @@ void main(){
     float fr = mix(10., 3.2, uTurb);
     float g = fbm(n*fr+vec3(uGraine,0.,uT*.07));
     float g2 = fbm(n*fr*.35-vec3(0.,uT*.03,uGraine));
-    float v = mix(.35,1.6,g)*mix(.6,1.35,g2);
-    vec3 s = uCol*v*(.22+1.05*pow(z,.55));
-    s = pow(s, vec3(.92,1.04,1.18));
+    float v = mix(1., mix(.62,1.35,smoothstep(.15,.85,g))*mix(.78,1.2,g2), uContr);
+    vec3 s = uCol*v*(.42+1.25*pow(z,.6))*1.3;
+    s *= mix(vec3(1.02), mix(vec3(1.,.66,.4), vec3(1.05,1.,.95), smoothstep(.28,.62,g*.6+g2*.4)), uContr);
     float ouv = uCoupe;
     float da = abs(ang);
     float dansCoupe = uCoupe > .01 ? (1.-smoothstep(ouv-.012/max(rr,.05), ouv+.012/max(rr,.05), da)) : 0.;
@@ -50,7 +50,7 @@ void main(){
     if (m > 0.) {
       float ond = (fbm(vec3(d*2.6, uT*.12+4.))-.5)*.05;
       float x = rr*(1.+ond);
-      vec3 k = uTeintes[0]*.75; float feu = 0.;
+      vec3 k = uTeintes[0]; float feu = 0.;
       for(int i=1;i<7;i++){
         float ri = uCouches[i]; if (ri<.02) continue;
         k = mix(k, uTeintes[i], 1.-smoothstep(ri-.008,ri+.008,x));
@@ -60,6 +60,8 @@ void main(){
       k *= .55+.8*grain;
       k += vec3(1.,.72,.42)*feu*uFusion*(.6+.7*grain);
       k += vec3(1.,.9,.72)*exp(-rr/max(coeur,.12)*2.3)*1.5*uFusion;
+      k += vec3(1.,.5,.2)*exp(-rr*3.2)*.4*uFusion;
+      k *= 1.+.18*smoothstep(ouv, ouv*.2, da);
       k *= mix(1., .78, smoothstep(.9,1.,rr));
       s = mix(s, k*1.25, m);
     }
@@ -77,11 +79,12 @@ uniform vec2 uC; uniform float uR, uForce, uForme, uGraine, uAge; uniform vec3 u
 void main(){
   vec2 q = (pos()-uC)/uR; float r0 = length(q);
   if (r0 > 1.75) discard;
-  vec2 g = vec2(fbm(vec3(q*1.3,uGraine)), fbm(vec3(q*1.3+9.,uGraine+3.)))-.5;
-  vec2 k = q*(1.+.9*g*mix(1.,.45,uForme));
+  vec2 dec = vec2(uGraine*17.31, uGraine*9.17);
+  vec2 g = vec2(fbm(vec3(q*2.1+dec,uGraine)), fbm(vec3(q*2.1+dec.yx+9.,uGraine+3.)))-.5;
+  vec2 k = q*(1.+.34*g.x)+g*.2*mix(1.,.6,uForme);
   float r = length(k)*mix(1.,.94+.1*sin(atan(k.y,k.x)*2.+uGraine),uForme);
-  float n = fbm(vec3(k*mix(2.6,1.8,uForme), uGraine+uAge*.5));
-  float n2 = fbm(vec3(k*6.5+n*2.2, uGraine*2.+uAge*.3));
+  float n = fbm(vec3(k*mix(2.6,1.8,uForme)+dec, uGraine+uAge*.5));
+  float n2 = fbm(vec3(k*6.5+n*2.2+dec, uGraine*2.+uAge*.3));
   float fil = pow(1.-abs(2.*n2-1.), 3.2);
   float coque = exp(-pow((r-.78)/mix(.24,.16,uForme),2.));
   float dedans = exp(-r*r*2.6);

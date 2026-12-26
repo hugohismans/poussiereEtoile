@@ -41,7 +41,7 @@ export const DUREES_ETAPES: { source: CleSource[]; masses: number[]; etapes: Rec
   },
 };
 
-/** Durée de l'effondrement du cœur, en secondes : « moins d'une seconde ». Source « effondrement ». */
+/** Durée de l'effondrement du cœur, en secondes : « moins d'une seconde ». Source « effondrement ». */
 export const DUREE_EFFONDREMENT_S = 0.25;
 
 export type IdPreset = 'rouge' | 'soleil' | 'moyenne' | 'geante' | 'monstre';

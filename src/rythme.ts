@@ -54,7 +54,7 @@ export const RYTHME = {
 
 export const APPARENCE = {
   /** Rayon affiché selon le rayon réel (log10 en rayons solaires vers fraction de la scène). */
-  tailles: [[-2, 0.05], [-1.2, 0.16], [-0.6, 0.38], [0, 0.5], [1, 0.62], [2, 0.8], [3, 0.98], [3.6, 1.05]] as [number, number][],
+  tailles: [[-2, 0.05], [-1.2, 0.18], [-0.6, 0.48], [0, 0.6], [1, 0.68], [2, 0.84], [3, 0.99], [3.6, 1.05]] as [number, number][],
   /** Demi-ouverture de la coupe, en radians. */
   ouvertureCoupe: 1.02,
   /** Éclat maximal d'une explosion (1 = blanc plein écran, à éviter). */
@@ -63,7 +63,7 @@ export const APPARENCE = {
   densiteMax: 1.75, densiteMin: 0.6,
   /** Teintes des couches de la coupe (H, He, C, Ne, O, Si, Fe), en RVB. */
   couches: [
-    [0.20, 0.33, 0.62], [0.72, 0.52, 0.20], [0.30, 0.42, 0.40], [0.66, 0.26, 0.36],
-    [0.16, 0.50, 0.56], [0.46, 0.38, 0.68], [0.80, 0.78, 0.74],
+    [0.46, 0.15, 0.09], [0.86, 0.50, 0.14], [0.33, 0.39, 0.46], [0.66, 0.22, 0.42],
+    [0.12, 0.50, 0.54], [0.42, 0.34, 0.72], [0.86, 0.85, 0.84],
   ] as [number, number, number][],
 };

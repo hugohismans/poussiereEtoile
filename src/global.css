@@ -1,0 +1,49 @@
+@import '@fontsource/spectral/300.css';
+@import '@fontsource/spectral/400.css';
+@import '@fontsource/spectral/400-italic.css';
+@import '@fontsource-variable/instrument-sans';
+
+:root {
+  --nuit: #04050a;
+  --voile: rgb(10 12 22 / 0.72);
+  --trait: rgb(190 200 235 / 0.16);
+  --texte: #ece8df;
+  --doux: #a3a9bb;
+  --chaud: #ffcf9a;
+  --recit: 'Spectral', Georgia, serif;
+  --net: 'Instrument Sans Variable', system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--nuit); -webkit-text-size-adjust: 100%; }
+body { color: var(--texte); font: 400 1rem/1.5 var(--net); min-height: 100dvh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, .recit { font-family: var(--recit); font-weight: 300; text-wrap: balance; }
+p { text-wrap: pretty; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+a { color: var(--chaud); }
+:focus-visible { outline: 2px solid var(--chaud); outline-offset: 3px; border-radius: 4px; }
+
+.bouton {
+  min-height: 44px; padding: 0.55rem 1.3rem; border-radius: 999px; border: 1px solid var(--trait);
+  background: var(--voile); transition: background 0.3s, border-color 0.3s;
+}
+.bouton:hover:not(:disabled) { border-color: rgb(255 207 154 / 0.6); }
+.bouton.plein { background: var(--chaud); border-color: var(--chaud); color: #1a1006; font-weight: 600; }
+.bouton.plein:hover:not(:disabled) { background: #ffdcb5; }
+.bouton.discret { border-color: transparent; background: none; color: var(--doux); padding-inline: 0.8rem; }
+.bouton.discret:hover { color: var(--texte); }
+.petit-texte { font-size: 0.875rem; color: var(--doux); }
+
+/* Motifs des origines : la couleur n'est jamais la seule information. */
+.motif { background-color: var(--c); }
+.motif-bb { background-image: none; }
+.motif-rc { background-image: repeating-linear-gradient(135deg, rgb(4 5 10 / 0.42) 0 1.5px, transparent 1.5px 5px); }
+.motif-mo { background-image: radial-gradient(rgb(4 5 10 / 0.5) 1.1px, transparent 1.4px); background-size: 5px 5px; }
+.motif-ma { background-image: repeating-linear-gradient(0deg, rgb(4 5 10 / 0.38) 0 1.5px, transparent 1.5px 5px); }
+.motif-nb { background-image: repeating-linear-gradient(90deg, rgb(4 5 10 / 0.38) 0 1.5px, transparent 1.5px 5px); }
+.motif-ns { background-image: repeating-linear-gradient(45deg, rgb(4 5 10 / 0.34) 0 1.2px, transparent 1.2px 5px), repeating-linear-gradient(-45deg, rgb(4 5 10 / 0.34) 0 1.2px, transparent 1.2px 5px); }
+.motif-hu { background: none; border: 1px dashed var(--c); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.calme *, .calme *::before, .calme *::after { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; transition-duration: 0.15s !important; }

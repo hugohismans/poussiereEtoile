@@ -22,7 +22,7 @@ export const FORMATION = { source: 'madau' as CleSource, debut: 1.5e8, pic: 3.5e
 export const TYPE_IA = { source: 'maoz' as CleSource, parMasse: 1.3e-3, penteDelai: 1.1, delaiMin: 4e7 };
 
 /**
- * Fusions d'étoiles à neutrons : environ 1 pour 1 000 supernovae d'étoiles massives.
+ * Fusions d'étoiles à neutrons : environ 1 pour 1 000 supernovae d'étoiles massives.
  * Rapport entre le taux « gwtc » (environ 100 par Gpc³ et par an, incertain d'un facteur 10)
  * et celui des supernovae (environ 100 000 par Gpc³ et par an). Délai en 1/t dès 30 millions d'années.
  */

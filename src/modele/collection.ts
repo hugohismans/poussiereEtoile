@@ -40,8 +40,8 @@ export function indice(a: Atelier): string {
   }
   if (manquants(c, 'ma').includes(26)) return 'Le fer manque encore. Vers 10 ou 20 fois le Soleil, les étoiles explosent presque toujours.';
   if (manquants(c, 'ns').length) {
-    if (peutFusionner(a)) return 'L’or manque encore. Tu as deux étoiles à neutrons : elles pourraient se rencontrer.';
-    return 'L’or manque encore. Il faut deux étoiles à neutrons : chaque supernova peut en laisser une.';
+    if (peutFusionner(a)) return 'L’or manque encore. Tu as deux étoiles à neutrons : elles pourraient se rencontrer.';
+    return 'L’or manque encore. Il faut deux étoiles à neutrons : chaque supernova peut en laisser une.';
   }
   if (manquants(c, 'mo').includes(56)) return 'Le baryum attend une part venue d’une étoile moyenne, vers 3 fois le Soleil.';
   if (manquants(c, 'nb').length) {

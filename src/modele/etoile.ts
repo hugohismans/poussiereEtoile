@@ -121,7 +121,7 @@ function vieRouge(m: number): VieEtoile {
   const h = dureeHydrogene(m);
   const mr = masseNaineBlanche(m);
   const plein = [1, 0.62, 0, 0, 0, 0, 0];
-  const fin = { L: L * 6, T: T * 1.9 };
+  const fin = { L: L * 3, T: T * 1.3 };
   const phases: Phase[] = [
     { id: 'H', duree: h, fabrique: [2], de: { L, T }, a: fin, coupeDe: VIERGE, coupeA: plein, combustible: 1 },
     { id: 'extinction', duree: h * 0.02, fabrique: [], de: fin, a: { L: L * 0.02, T: T * 1.5 }, coupeDe: plein, coupeA: [1, 0.96, 0, 0, 0, 0, 0], combustible: null },
@@ -239,7 +239,7 @@ export function instant(vie: VieEtoile, i: number, u: number): Instant {
   let apres = 0;
   for (let k = i + 1; k < vie.phases.length; k++) apres += vie.phases[k].duree;
   // L'étoile change surtout vers la fin de chaque étape.
-  const v = p.id === 'H' ? Math.pow(u, 1.6) : u;
+  const v = p.id === 'H' ? Math.pow(u, 1.6) : p.id === 'nebuleuse' ? 1 - Math.pow(1 - u, 3) : u;
   const L = lerpLog(p.de.L, p.a.L, v), T = lerpLog(p.de.T, p.a.T, v);
   return {
     L, T, R: rayon({ L, T }), age: avant + p.duree * u, resteAVivre: apres + p.duree * (1 - u),

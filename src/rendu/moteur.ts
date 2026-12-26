@@ -10,6 +10,7 @@ export type RVB = [number, number, number];
 export interface SceneEtoile {
   visible: boolean; x: number; y: number; r: number; couleur: RVB; lum: number; turb: number;
   /** Ouverture de la coupe, 0 à 1. */ coupe: number; couches: number[]; fusion: number; force: number; graine: number;
+  /** Contraste de la surface : fort pour une étoile froide, presque lisse pour une chaude. */ contraste: number;
 }
 export interface SceneNuage { visible: boolean; x: number; y: number; r: number; force: number; forme: number; graine: number; age: number; a: RVB; b: RVB; d: RVB }
 export interface SceneVoile { visible: boolean; x: number; y: number; a: RVB; b: RVB; force: number; echelle: number; contraste: number; foyer: number }
@@ -24,7 +25,7 @@ export class Moteur {
   /** Temps d'ambiance, ralenti si les animations sont réduites. */
   t = 0;
   calme = false;
-  etoile: SceneEtoile = { visible: false, x: 0, y: 0, r: 100, couleur: [1, 1, 1], lum: 1, turb: 0, coupe: 0, couches: [1, 0, 0, 0, 0, 0, 0], fusion: 1, force: 1, graine: 0 };
+  etoile: SceneEtoile = { visible: false, x: 0, y: 0, r: 100, couleur: [1, 1, 1], lum: 1, turb: 0, coupe: 0, couches: [1, 0, 0, 0, 0, 0, 0], fusion: 1, force: 1, graine: 0, contraste: 1 };
   nuage: SceneNuage = { visible: false, x: 0, y: 0, r: 100, force: 0, forme: 0, graine: 1, age: 0, a: [1, 0, 0], b: [0, 1, 0], d: [0, 0, 1] };
   voile: SceneVoile = { visible: false, x: 0, y: 0, a: [0, 0, 0], b: [0, 0, 0], force: 0, echelle: 3, contraste: 1, foyer: 0 };
   /** Appelé avant chaque image par l'acte en cours. */
@@ -95,7 +96,7 @@ export class Moteur {
       return { p, u: Object.fromEntries(['uRes', 'uDpr', 'uT', ...noms].map((n) => [n, gl.getUniformLocation(p, n)])) };
     };
     this.progs = {
-      etoile: prog(PLEIN, ETOILE, ['uC', 'uR', 'uLum', 'uTurb', 'uCoupe', 'uForce', 'uFusion', 'uGraine', 'uCol', 'uCouches', 'uTeintes']),
+      etoile: prog(PLEIN, ETOILE, ['uC', 'uR', 'uLum', 'uTurb', 'uCoupe', 'uForce', 'uFusion', 'uGraine', 'uContr', 'uCol', 'uCouches', 'uTeintes']),
       nuage: prog(PLEIN, NUAGE, ['uC', 'uR', 'uForce', 'uForme', 'uGraine', 'uAge', 'uA', 'uB', 'uD']),
       voile: prog(PLEIN, VOILE, ['uC', 'uA', 'uB', 'uForce', 'uEchelle', 'uContraste', 'uFoyer']),
       points: prog(POINTS_V, POINTS_F, []),
@@ -181,7 +182,7 @@ export class Moteur {
       const p = this.progs.etoile; this.commun(g, p); this.ciseaux(g, e.x, e.y, e.r * 7);
       g.uniform2f(p.u.uC, e.x, e.y); g.uniform1f(p.u.uR, e.r); g.uniform1f(p.u.uLum, e.lum); g.uniform1f(p.u.uTurb, e.turb);
       g.uniform1f(p.u.uCoupe, e.coupe * APPARENCE.ouvertureCoupe); g.uniform1f(p.u.uForce, e.force); g.uniform1f(p.u.uFusion, e.fusion);
-      g.uniform1f(p.u.uGraine, e.graine); g.uniform3fv(p.u.uCol, e.couleur);
+      g.uniform1f(p.u.uGraine, e.graine); g.uniform1f(p.u.uContr, e.contraste); g.uniform3fv(p.u.uCol, e.couleur);
       g.uniform1fv(p.u.uCouches, e.couches); g.uniform3fv(p.u.uTeintes, APPARENCE.couches.flat());
       g.drawArrays(g.TRIANGLES, 0, 3); g.disable(g.SCISSOR_TEST);
     }
