@@ -99,12 +99,12 @@ export const VOILE = `${COMMUN}
 uniform vec3 uA, uB; uniform float uForce, uEchelle, uContraste, uFoyer; uniform vec2 uC;
 void main(){
   vec2 p = pos(); float m = max(uRes.x,uRes.y);
-  vec2 q = (p-uC)/m*uEchelle;
+  vec2 q = (p-uC)/m*uEchelle+vec2(3.7,8.3);
   float a = fbm(vec3(q, uT*.05));
   float n = fbm(vec3(q*1.7+a*1.8, uT*.04+5.));
   float v = mix(1., pow(clamp(n*1.5-.15,0.,1.5), 3.)*1.6, uContraste);
   float l = length(p-uC)/m;
-  v *= mix(1., exp(-l*l*14.), uFoyer);
+  v = mix(v, (v+.16)*exp(-l*l*14.), uFoyer);
   sortie = finir(mix(uA,uB,clamp(a*1.6-.3,0.,1.))*v*uForce);
 }`;
 

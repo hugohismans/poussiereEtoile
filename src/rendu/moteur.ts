@@ -135,6 +135,11 @@ export class Moteur {
     const dt = Math.min(Math.max(brut, 0), 0.1);
     const debut = performance.now();
     this.t += dt * (this.calme ? RYTHME.calme.vitesse : 1);
+    // Avant de dessiner : changer la taille efface la toile.
+    if (this.lent > 24 && this.densite > APPARENCE.densiteMin) {
+      this.densite = Math.max(APPARENCE.densiteMin, this.densite * 0.82);
+      this.lent = 0; this.dimensionner();
+    }
     this.n = 0;
     this.tick?.(dt, this.t);
     if (this.ok) this.dessiner();
@@ -144,10 +149,6 @@ export class Moteur {
       this.mesures.ips += (1 / brut - this.mesures.ips) * 0.05;
       // Si l'appareil peine, on baisse la finesse plutôt que la fluidité.
       this.lent = brut > 0.024 ? this.lent + 1 : Math.max(0, this.lent - 0.5);
-      if (this.lent > 24 && this.densite > APPARENCE.densiteMin) {
-        this.densite = Math.max(APPARENCE.densiteMin, this.densite * 0.82);
-        this.lent = 0; this.dimensionner();
-      }
     }
   };
 

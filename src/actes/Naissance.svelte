@@ -12,11 +12,11 @@
   import Tableau from '../composants/Tableau.svelte';
   import TableauGrand from '../composants/TableauGrand.svelte';
 
-  const ETAPES: { date: string; texte: string }[] = [
+  const ETAPES: { date: string; texte: string; cles?: [string, string][] }[] = [
     { date: '', texte: '' },
     { date: 'Il y a environ 13,8 milliards d’années', texte: 'Tout ce qu’on voit aujourd’hui tient dans un espace minuscule. C’est dense et brûlant.' },
-    { date: 'Les premières minutes', texte: 'Ça s’étend, ça refroidit. Des protons et des neutrons s’assemblent.' },
-    { date: 'Quelques minutes plus tard', texte: 'Déjà fini. En masse, environ 75 % d’hydrogène, 25 % d’hélium, et une trace de lithium.' },
+    { date: 'Les premières minutes', texte: 'Ça s’étend, ça refroidit. Des protons et des neutrons s’assemblent.', cles: [['proton', '#ff9a6b'], ['neutron', '#9eb3eb']] },
+    { date: 'Quelques minutes plus tard', texte: 'Déjà fini. En masse, environ 75 % d’hydrogène, 25 % d’hélium, et une trace de lithium.', cles: [['un proton seul : hydrogène', '#7ba6ff'], ['quatre ensemble : hélium', '#e4edff']] },
     { date: 'Environ 380 000 ans', texte: 'Les électrons rejoignent les noyaux. Voilà les premiers atomes neutres. Le brouillard se lève et la lumière circule.' },
     { date: 'Des millions d’années', texte: 'Puis une longue nuit. Aucune étoile.' },
     { date: 'De l’ordre de cent millions d’années', texte: 'La gravité travaille sans bruit. Elle rassemble le gaz.' },
@@ -123,6 +123,7 @@
       <div class="etape" style:opacity={opacite(k)} style:visibility={opacite(k) > 0.01 ? 'visible' : 'hidden'}>
         {#if e.date}<p class="date">{e.date}</p>{/if}
         <p class="recit">{e.texte}</p>
+        {#if e.cles}<p class="cles">{#each e.cles as [nom, c] (nom)}<span><i style:background={c}></i>{nom}</span>{/each}</p>{/if}
       </div>
     {/if}
   {/each}
@@ -149,6 +150,7 @@
   .etape::before { content: ''; position: absolute; inset: -5rem -9rem -5rem -8vw; z-index: -1; background: radial-gradient(closest-side, rgb(4 5 10 / 0.86), rgb(4 5 10 / 0.6) 55%, transparent); }
   .etape .recit { font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.32; }
   .date { color: var(--chaud); margin-bottom: 0.4rem; }
+  .cles { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin-top: 0.6rem; font-size: 0.9rem; color: var(--texte); } .cles i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.45rem; }
   .fin { bottom: 9vh; width: min(32rem, 42vw); } .fin .bouton { margin-top: 1.2rem; text-shadow: none; }
   .table::before { content: ''; position: absolute; inset: -14px; z-index: -1; border-radius: 16px; background: rgb(4 5 10 / 0.72); }
   .table { position: absolute; right: 2.5vw; bottom: 5vh; width: 340px; transition: width 1.6s cubic-bezier(0.3, 0, 0.2, 1), bottom 1.6s cubic-bezier(0.3, 0, 0.2, 1); }

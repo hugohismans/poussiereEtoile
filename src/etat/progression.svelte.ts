@@ -64,7 +64,9 @@ class Progression {
 
   consommer(r: Reste, n: number): void { this.s.restes[r] = Math.max(0, this.s.restes[r] - n); }
 
-  recommencer(): void { this.s = { ...vierge(), calme: this.s.calme }; }
+  /** Change à chaque remise à zéro : les atomes encore en vol d'une ancienne partie sont ignorés. */
+  partie = 0;
+  recommencer(): void { this.partie++; this.s = { ...vierge(), calme: this.s.calme }; }
 }
 
 export const progression = new Progression();

@@ -74,7 +74,8 @@
   const couches = [1, 0, 0, 0, 0, 0, 0];
 
   const passer = (e: Etape) => { etape = e; te = 0; };
-  const gagner = (z: number) => { progression.gagner([z], aGagner); emettre('atome-arrive', { z }); };
+  const partie = progression.partie;
+  const gagner = (z: number) => { if (partie !== progression.partie) return; progression.gagner([z], aGagner); emettre('atome-arrive', { z }); };
 
   function allumer() {
     graineEtoile = Date.now() % 100000;
@@ -407,6 +408,14 @@
   .horloge strong { font: 300 1.7rem/1.1 var(--recit); font-variant-numeric: tabular-nums; } .horloge span { color: var(--doux); font-size: 0.85rem; } .horloge em { color: var(--chaud); font-size: 0.85rem; font-style: normal; }
   .choc { position: absolute; bottom: 4%; left: 46%; transform: translateX(-50%); font-size: 1.6rem; }
 
+  .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .presets button { min-height: 38px; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid var(--trait); font-size: 0.9rem; color: var(--doux); }
+  /* Sur un petit écran, le bouton principal reste toujours sous le doigt. */
+  .commandes .plein { position: sticky; bottom: 0; z-index: 1; }
+  @media (max-width: 819px), (max-height: 500px) {
+    .commandes .bouton.plein { justify-self: stretch; bottom: 4px; box-shadow: 0 0 10px 10px #04050a; }
+    .presets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.3rem; } .presets button { min-height: 44px; padding: 0.2rem; font-size: 0.8rem; line-height: 1.15; border-radius: 12px; }
+  }
   .choix { display: grid; gap: 0.75rem; }
   .nom { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; } .nom b { font-size: 1.75rem; font-weight: 300; line-height: 1.2; } .nom span { color: var(--doux); }
   .infos { min-height: 2.8em; }
@@ -415,8 +424,6 @@
   input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #c2411c, #f08a3c 25%, #ffd9a0 38%, #fff4e4 50%, #cfdcff 70%, #8fb0ff); }
   input::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: #fff; border: 4px solid #04050a; box-shadow: 0 0 0 1.5px #fff, 0 0 18px rgb(255 220 180 / 0.6); }
   input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 4px solid #04050a; box-shadow: 0 0 0 1.5px #fff; }
-  .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .presets button { min-height: 38px; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid var(--trait); font-size: 0.9rem; color: var(--doux); }
   .presets button:hover { color: var(--texte); } .presets .actif { color: var(--texte); border-color: var(--chaud); }
   .evts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   .evt { display: flex; gap: 0.55rem; align-items: flex-start; text-align: left; padding: 0.65rem 0.7rem; border-radius: 12px; border: 1px solid var(--trait); font-size: 0.88rem; line-height: 1.3; background: var(--voile); }
@@ -447,7 +454,6 @@
     .indice { font-size: 0.95rem; line-height: 1.3; min-height: 0; padding-inline: 0.5rem; }
     h2 { font-size: 1.4rem; } .recit { font-size: 1.05rem; line-height: 1.35; } .nom b { font-size: 1.4rem; }
     .choix { gap: 0.4rem; } .infos { font-size: 0.82rem; min-height: 2.6em; }
-    .presets { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } .presets button { white-space: nowrap; min-height: 40px; }
     .evts { gap: 0.35rem; } .evt { flex-direction: column; gap: 0.25rem; padding: 0.5rem 0.55rem; font-size: 0.8rem; line-height: 1.22; } .evt small { font-size: 0.72rem; }
     .suite { min-height: 40px; }
     .horloge { left: 1.1rem; } .horloge strong { font-size: 1.35rem; }
@@ -456,4 +462,5 @@
     .rang { justify-content: flex-end; } .mur, .resultat { gap: 0.5rem; }
     .choc { left: 40%; font-size: 1.3rem; bottom: 0; }
   }
+  @media (max-width: 819px) and (max-height: 720px) { .scene { min-height: 96px; margin-top: 40px; } }
 </style>

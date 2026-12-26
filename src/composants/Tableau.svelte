@@ -13,17 +13,19 @@
     compact?: boolean;
     /** Cases larges, avec le numéro et le nom. */
     large?: boolean;
+    /** Un quart de tour : périodes en colonnes, familles en lignes. */
+    tourne?: boolean;
     /** Le tableau principal reçoit les atomes en vol. */
     principal?: boolean;
     choisir: (z: number | null) => void;
   }
-  let { niveau, enFabrication, accent = null, compact = false, large = false, principal = false, choisir }: Props = $props();
+  let { niveau, enFabrication, accent = null, compact = false, large = false, tourne = false, principal = false, choisir }: Props = $props();
 
   const cases = ELEMENTS.map((e) => ({ ...e, ...position(e.z), segments: ORDRE.filter((o) => e.parts[o]).map((o) => ({ o, part: e.parts[o]! })) }));
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class={['tableau', { compact, large }]} id={principal ? 'tableau' : undefined}
+<div class={['tableau', { compact, large, tourne }]} id={principal ? 'tableau' : undefined}
   role={compact ? 'button' : 'group'} tabindex={compact ? 0 : undefined}
   aria-label={compact ? 'Tableau périodique. Toucher pour agrandir.' : 'Tableau périodique'}
   onclick={compact ? () => choisir(null) : undefined}
@@ -35,7 +37,7 @@
     <svelte:element this={compact ? 'span' : 'button'} class={['case', { allumee: total > 0, humain, fab, estompe: accent && !accent.has(c.z), accent: accent?.has(c.z) }]} data-z={c.z} role={compact ? undefined : 'button'}
      
       data-etat={humain ? 'humain' : fab ? 'fabrique' : total > 0 ? 'offert' : 'eteint'}
-      style:grid-column={c.col} style:grid-row={c.lig} style:--f={Math.min(1, Math.max(0.12, total * 3))} style:--halo={ORIGINES[(c.segments.find((g) => niveau(c.z, g.o) > 0.02) ?? c.segments[0]).o].couleur}
+      style:grid-column={tourne ? c.lig : c.col} style:grid-row={tourne ? c.col : c.lig} style:--f={Math.min(1, Math.max(0.12, total * 3))} style:--halo={ORIGINES[(c.segments.find((g) => niveau(c.z, g.o) > 0.02) ?? c.segments[0]).o].couleur}
       aria-label={compact ? undefined : `${c.nom}, ${humain ? 'humain ou traces' : total > 0 ? 'offert à l’Univers' : fab ? 'fabriqué dans l’étoile' : 'éteint'}`}
       onclick={compact ? undefined : () => choisir(c.z)}>
       <span class="parts">
@@ -92,5 +94,10 @@
   small { position: relative; color: var(--doux); font-size: 9px; line-height: 1; }
   .large .num { position: absolute; top: 4px; left: 5px; }
   .large .nom { position: absolute; bottom: 4px; left: 2px; right: 2px; text-align: center; overflow: hidden; text-overflow: clip; white-space: nowrap; font-size: clamp(7px, 0.72cqw, 9.5px); }
+  @container (max-width: 859px) { .large .nom { display: none; } }
+  .tourne { grid-template-columns: repeat(7, minmax(0, 1fr)) 6px repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(18, auto); }
+  .tourne .case { aspect-ratio: 1.22; }
+  .tourne .num { top: 3px; left: 3px; font-size: 8px; }
+  .tourne b { margin-top: 5px; }
   .large .allumee small { color: #fff; text-shadow: 0 0 3px #04050a, 0 0 2px #04050a; }
 </style>
